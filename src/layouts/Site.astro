@@ -1,0 +1,78 @@
+---
+import { person } from '../consts';
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+const { title, description = person.description, image = '/images/himalaya.webp' } = Astro.props;
+const fullTitle = title
+  ? title + ' | ' + person.name
+  : person.name + ' | Hydrology & Geospatial Research';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(image, Astro.site);
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  url: Astro.site,
+  image: new URL('/images/ashutosh.jpg', Astro.site),
+  sameAs: [person.github, person.linkedin],
+  jobTitle: 'Graduate Research Assistant',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Virginia Tech' },
+  knowsAbout: ['Hydrology', 'Remote sensing', 'Flood modeling', 'Geospatial analysis'],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={person.name} />
+    <meta name="theme-color" content="#fdfcf8" />
+    {
+      Astro.url.pathname === '/404/' ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <link rel="canonical" href={canonical} />
+      )
+    }
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Research projects" href="/rss.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {
+      Astro.url.pathname === '/' && (
+        <script type="application/ld+json" set:html={JSON.stringify(profile)} />
+      )
+    }
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap bottom">
+        <span>© {new Date().getFullYear()} {person.name}</span>
+        <div>
+          <a href={person.github}>GitHub</a><a href={person.linkedin}>LinkedIn</a><a
+            href={'mailto:' + person.email}>Email</a
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

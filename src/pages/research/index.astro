@@ -1,0 +1,57 @@
+---
+import Site from '../../layouts/Site.astro';
+import Card from '../../components/Card.astro';
+import { projects } from '../../projects';
+const categories = ['All projects', ...new Set(projects.map((project) => project.category))];
+---
+
+<Site
+  title="Research projects"
+  description="Explore Ashutosh Lamsal’s work on floodplains, urban drainage, satellite observations and water resources."
+>
+  <section class="wrap section archive">
+    <a class="text-link" href="/">Home</a>
+    <h1>Research projects</h1>
+    <div class="filters" role="group" aria-label="Filter projects" hidden>
+      {
+        categories.map((category, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={category}>
+            {category}
+          </button>
+        ))
+      }
+    </div>
+    <p class="sr-only" role="status"></p>
+    <div class="projects">
+      {projects.map((project) => <Card project={project} />)}
+    </div>
+  </section>
+</Site>
+<script>
+  const controls = document.querySelector<HTMLElement>('.filters')!;
+  const buttons = [...controls.querySelectorAll<HTMLButtonElement>('button')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-category]')];
+  const status = document.querySelector('[role="status"]')!;
+  const applyFilter = () => {
+    const name = new URL(location.href).searchParams.get('topic');
+    const current = buttons.find((button) => button.dataset.filter === name) || buttons[0];
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button === current));
+    for (const card of cards)
+      card.hidden = current !== buttons[0] && card.dataset.category !== current.dataset.filter;
+    const count = cards.filter((el) => !el.hidden).length;
+    status.textContent = count === 1 ? '1 project shown' : count + ' projects shown';
+  };
+  controls.hidden = false;
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      const url = new URL(location.href);
+      if (button === buttons[0]) url.searchParams.delete('topic');
+      else url.searchParams.set('topic', button.dataset.filter!);
+      history.pushState(null, '', url);
+      applyFilter();
+    }),
+  );
+  window.addEventListener('popstate', applyFilter);
+  applyFilter();
+</script>

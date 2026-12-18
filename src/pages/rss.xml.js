@@ -1,16 +1,15 @@
-import rss from "@astrojs/rss";
-import { getCollection } from "astro:content";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
-
-export async function GET(context) {
-	const posts = await getCollection("blog");
-	return rss({
-		title: SITE_TITLE,
-		description: SITE_DESCRIPTION,
-		site: context.site,
-		items: posts.map((post) => ({
-			...post.data,
-			link: `/blog/${post.id}/`,
-		})),
-	});
+import rss from '@astrojs/rss';
+import { projects } from '../projects';
+import { person } from '../consts';
+export function GET(context) {
+  return rss({
+    title: person.name + ' | Research',
+    description: person.description,
+    site: context.site,
+    items: projects.map((p) => ({
+      title: p.title,
+      description: p.summary,
+      link: '/research/' + p.slug + '/',
+    })),
+  });
 }
