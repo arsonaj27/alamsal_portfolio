@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" fill="none" stroke="#a1d6c2" stroke-width="1.05">
+  <defs>
+    <path id="level" d="M-250 130C-100 169-35 67 82 71S207 229 358 126 559 11 620 59 856 114 929-30"/>
+    <g id="ridges">
+      <use href="#level"/>
+      <use href="#level" transform="translate(8 11)"/>
+      <use href="#level" transform="translate(16 22)"/>
+      <use href="#level" transform="translate(24 33)"/>
+      <use href="#level" transform="translate(32 44)"/>
+      <use href="#level" transform="translate(40 55)" stroke-width="1.8"/>
+    </g>
+  </defs>
+  <g transform="rotate(-19 360 220)">
+    <use href="#ridges" transform="translate(-192 -264)"/>
+    <use href="#ridges" transform="translate(-144 -198)"/>
+    <use href="#ridges" transform="translate(-96 -132)"/>
+    <use href="#ridges" transform="translate(-48 -66)"/>
+    <use href="#ridges"/>
+    <use href="#ridges" transform="translate(48 66)"/>
+    <use href="#ridges" transform="translate(96 132)"/>
+    <use href="#ridges" transform="translate(144 198)"/>
+    <use href="#ridges" transform="translate(192 264)"/>
+    <use href="#ridges" transform="translate(240 330)"/>
+    <use href="#ridges" transform="translate(288 396)"/>
+    <use href="#ridges" transform="translate(336 462)"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+---
+import type { Project } from '../projects';
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<article class="project" data-category={project.category}>
+  <a href={'/research/' + project.slug + '/'}>
+    <div class="cover">
+      <img src={'/images/' + project.image} loading="lazy" width="810" height="475" alt={project.alt} />
+    </div>
+    <p class="category">{project.category}</p>
+    <h3>{project.title}</h3>
+    <p class="summary">{project.summary}</p>
+    <span class="text-link">Read project</span>
+  </a>
+</article>
